@@ -16,6 +16,8 @@ The text path is:
 - `crates/spark-model/src/weight_loader/muse_glimmer.rs` — NVFP4 MLP and
   lm_head loading, W4A16 attention dequantization, gated Q/G interleave,
   weightless Q/K norm, embedding normalization.
+- `crates/spark-server/src/reasoning_parser/` — the `muse` parser for
+  recipient-addressed `to=self` / `to=user` blocks.
 - `kernels/gb10/muse-glimmer-1.5/MODEL.toml` — target dimensions, sampling
   presets and strict-mode defaults.
 
