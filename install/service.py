@@ -43,7 +43,7 @@ def health(state: dict) -> dict:
 def stop(state: dict) -> None:
     if alive(state):
         os.kill(state["pid"], signal.SIGTERM)
-        for _ in range(300):
+        for _ in range(3000):
             if not alive(state):
                 break
             time.sleep(0.1)
