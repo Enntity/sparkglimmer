@@ -55,6 +55,10 @@ curl -sS http://127.0.0.1:8895/v1/chat/completions \
 The endpoint also exposes `GET /health`, `GET /v1/models` and `POST /tokenize`.
 Keep it on loopback; it has no authentication.
 
+Chat uses the checkpoint's own `chat_template.jinja` and reasoning effort
+`low`, `medium`, `high` or `xhigh` (default `xhigh`). Atlas's `muse` reasoning
+parser splits the model's `to=self` reasoning from its `to=user` answer.
+
 ## Requirements
 
 - One 128 GB NVIDIA DGX Spark with an idle SM121 GPU.
