@@ -67,6 +67,7 @@ case "$action" in
     PYTHONPATH="$root/install" python3 -m unittest discover -s "$root/tests"
     cd "$atlas"
     cargo test --locked --release -p atlas-core muse_glimmer
+    cargo test --locked --release -p spark-server --bin spark reasoning_parser::tests::muse
     ;;
   up)
     if [[ ! -x "$bin" ]] || ! cmp -s "$work/installed.json" "$root/install/atlas-source.json"; then
