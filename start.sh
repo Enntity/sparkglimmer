@@ -25,7 +25,7 @@ bin="$atlas/target/release/spark"
 usage() {
   cat <<'EOF'
 ./start.sh [--mode strict] [--port N] [--context N]
-           [up|stop|status|logs|build|download|verify|test|serve|ask "prompt"]
+           [up|stop|status|logs|build|download|verify|test|check|serve|ask "prompt"]
 ./start.sh --version
 EOF
 }
@@ -77,6 +77,9 @@ case "$action" in
     ;;
   serve)
     exec "${serve_args[@]}"
+    ;;
+  check)
+    exec "${serve_args[@]}" --check-kernels
     ;;
   ask)
     exec python3 "$root/install/ask.py" "${1:?supply a prompt}" --port "$PORT" "${@:2}"
