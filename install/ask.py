@@ -13,8 +13,30 @@ def main() -> None:
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--effort", default="xhigh")
     parser.add_argument("--raw", action="store_true")
+    parser.add_argument("--raw-chat", action="store_true")
     args = parser.parse_args()
-    if args.raw:
+    if args.raw_chat:
+        tokenize_body = {
+            "model": "sparkglimmer",
+            "messages": [{"role": "user", "content": args.prompt}],
+            "reasoning_effort": args.effort,
+        }
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{args.port}/tokenize",
+            json.dumps(tokenize_body).encode(),
+            {"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            ids = json.load(response)["tokens"]
+        url = f"http://127.0.0.1:{args.port}/v1/completions"
+        body = {
+            "model": "sparkglimmer",
+            "prompt": ids,
+            "max_tokens": args.max_tokens,
+            "add_special_tokens": False,
+            "stream": False,
+        }
+    elif args.raw:
         url = f"http://127.0.0.1:{args.port}/v1/completions"
         body = {
             "model": "sparkglimmer",
@@ -40,7 +62,7 @@ def main() -> None:
     with urllib.request.urlopen(request, timeout=600) as response:
         data = json.load(response)
     choice = data["choices"][0]
-    if args.raw:
+    if args.raw or args.raw_chat:
         print(choice.get("text") or "")
     else:
         message = choice["message"]
