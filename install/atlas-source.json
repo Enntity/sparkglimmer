@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "repository": "https://github.com/Enntity/atlas.git",
   "branch": "feat/muse-glimmer-1.5",
-  "commit": "7437b466c0b3b4b0ea7bdd90b582b23e1a20674d",
-  "tree": "8cc3efbb1ff8e9dc1483a697a664b66513c0d748",
+  "commit": "fe0043fc84b56c0a2d7fd0420a55fb241481089c",
+  "tree": "ba88561a0896ff4c06f792f664f4bf7cbadc85ba",
   "kernel_target": "muse-glimmer-1.5",
   "model_type": "muse_glimmer",
   "license": "AGPL-3.0-only"
