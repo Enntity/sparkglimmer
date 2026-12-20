@@ -83,12 +83,15 @@ case "$action" in
       build_engine
     fi
     python3 "$root/install/fetch.py" "$weights"
+    cd "$atlas"
     exec python3 "$root/install/service.py" up "${serve_args[@]}"
     ;;
   serve)
+    cd "$atlas"
     exec "${serve_args[@]}"
     ;;
   check)
+    cd "$atlas"
     exec "${serve_args[@]}" --check-kernels
     ;;
   ask)
