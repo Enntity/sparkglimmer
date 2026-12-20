@@ -26,6 +26,7 @@ export LD_LIBRARY_PATH="/usr/lib/wsl/lib:$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
 if [[ -e "$HOME/inkling2/libs/libnccl.so.2" ]]; then
   mkdir -p "$work/lib"
   ln -sfn "$HOME/inkling2/libs/libnccl.so.2" "$work/lib/libnccl.so"
+  ln -sfn "$HOME/inkling2/libs/libnccl.so.2" "$work/lib/libnccl.so.2"
   export LIBRARY_PATH="$work/lib:${LIBRARY_PATH:-}"
   export LD_LIBRARY_PATH="$work/lib:${LD_LIBRARY_PATH:-}"
 fi
