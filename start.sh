@@ -66,6 +66,12 @@ serve_args=("$bin" serve "$weights" --model-name "$SERVED_MODEL_NAME" --port "$P
   --max-num-seqs 1 --max-batch-size 1 --max-prefill-tokens "${PREFILL_TOKENS:-8192}"
   --no-auto-swap)
 if [[ ${LAYER_PROFILE:-0} == 1 ]]; then serve_args+=(--profile); fi
+if [[ ${DFLASH:-0} == 1 ]]; then
+  draft=${DRAFT_MODEL:-"$weights-assistant"}
+  serve_args+=(--dflash --draft-model "$draft")
+  [[ -n ${DFLASH_GAMMA:-} ]] && serve_args+=(--dflash-gamma "$DFLASH_GAMMA")
+  [[ -n ${DFLASH_WINDOW:-} ]] && serve_args+=(--dflash-window-size "$DFLASH_WINDOW")
+fi
 case "$action" in
   build) build_engine ;;
   download|verify)
