@@ -18,7 +18,9 @@ export SERVED_MODEL_NAME=${SERVED_MODEL_NAME:-sparkglimmer}
 export ATLAS_TARGET_HW=gb10 ATLAS_TARGET_MODEL=muse-glimmer-1.5 ATLAS_TARGET_QUANT=nvfp4
 export CUDARC_CUDA_VERSION=13000 CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-4}
 export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
-export PATH="$CUDA_HOME/bin:$PATH"
+export RUSTUP_HOME=${RUSTUP_HOME:-"$HOME/.local/rust/rustup"}
+export CARGO_HOME=${CARGO_HOME:-"$HOME/.local/rust/cargo"}
+export PATH="$HOME/.local/rust/cargo/bin:$HOME/.cargo/bin:$CUDA_HOME/bin:$PATH"
 export LIBRARY_PATH="/usr/lib/wsl/lib:$CUDA_HOME/lib64/stubs:${LIBRARY_PATH:-}"
 export LD_LIBRARY_PATH="/usr/lib/wsl/lib:$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
 bin="$atlas/target/release/spark"
