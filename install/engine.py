@@ -20,6 +20,14 @@ def prepare(root: Path) -> None:
         git("remote", "add", "origin", PIN["repository"])
         git("fetch", "--no-tags", "--depth=1", "origin", PIN["commit"])
         git("checkout", "--detach", PIN["commit"])
+    elif (root / ".git").exists():
+        if git("status", "--porcelain"):
+            raise ValueError("Atlas contains local changes. Preserving checkout.")
+        if git("remote", "get-url", "origin") != PIN["repository"]:
+            raise ValueError("Atlas origin does not match the pinned repository.")
+        if git("rev-parse", "HEAD") != PIN["commit"]:
+            git("fetch", "--no-tags", "--depth=1", "origin", PIN["commit"])
+            git("checkout", "--detach", PIN["commit"])
     if git("rev-parse", "HEAD") != PIN["commit"] or git("rev-parse", "HEAD^{tree}") != PIN["tree"]:
         raise ValueError("Wrong Atlas revision. Set ATLAS_SOURCE to an empty destination.")
     if git("status", "--porcelain"):
