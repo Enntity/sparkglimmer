@@ -65,6 +65,7 @@ serve_args=("$bin" serve "$weights" --model-name "$SERVED_MODEL_NAME" --port "$P
   --max-seq-len "$CONTEXT" --kv-cache-dtype bf16 --no-tui --bind 127.0.0.1
   --max-num-seqs 1 --max-batch-size 1 --max-prefill-tokens "${PREFILL_TOKENS:-8192}"
   --no-auto-swap)
+if [[ ${LAYER_PROFILE:-0} == 1 ]]; then serve_args+=(--profile); fi
 case "$action" in
   build) build_engine ;;
   download|verify)
